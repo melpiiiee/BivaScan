@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BivaScan | Marine Safety Protocol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#001629",
+          "primary-container": "#002b49",
+          "on-primary": "#ffffff",
+          "on-primary-container": "#7293b6",
+          "secondary": "#006399",
+          "secondary-container": "#67bafd",
+          "on-secondary-container": "#004972",
+          "surface": "#f7f9fb",
+          "surface-container-low": "#f2f4f6",
+          "surface-container": "#eceef0",
+          "surface-container-high": "#e6e8ea",
+          "surface-container-highest": "#e0e3e5",
+          "surface-container-lowest": "#ffffff",
+          "on-surface": "#191c1e",
+          "on-surface-variant": "#42474d",
+          "outline": "#73777e",
+          "outline-variant": "#c3c7ce",
+          "error": "#ba1a1a",
+          "error-container": "#ffdad6",
+          "on-error-container": "#93000a",
+        },
+        fontFamily: {
+          "sans": ["Inter", "sans-serif"],
+          "mono": ["Geist Mono", "monospace"],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  html { scroll-behavior: smooth; }
+  body { background-color: #f7f9fb; font-family: 'Inter', sans-serif; }
+
+  /* Upload zone drag states */
+  .upload-zone.drag-over {
+    border-color: #006399 !important;
+    background-color: #f0f8ff !important;
+  }
+
+  /* Result card top border */
+  .result-safe-card { border-top: 4px solid #059669; }
+  .result-unsafe-card { border-top: 4px solid #dc2626; }
+
+  /* Loading spinner */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid #e0e3e5;
+    border-top-color: #006399;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  /* Fade in */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeIn 0.35s ease forwards; }
+
+  /* Confidence bar */
+  @keyframes growBar { from { width: 0; } to { width: var(--target-width); } }
+  .conf-bar { animation: growBar 0.6s ease 0.2s forwards; width: 0; }
+</style>
+</head>
+<body class="text-on-surface">
+
+<!-- ── NAVBAR ───────────────────────────────────────────────── -->
+<nav class="sticky top-0 z-50 flex justify-between items-center px-6 md:px-12 py-4 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant">
+  <span class="text-2xl font-bold text-primary tracking-tight">BivaScan</span>
+  <div class="flex items-center gap-6">
+    <div class="hidden md:flex gap-8">
+      <a href="#home"     class="text-secondary font-semibold text-sm transition-colors">Home</a>
+      <a href="#classify" class="text-on-surface-variant hover:text-secondary font-medium text-sm transition-colors">Classify</a>
+      <a href="#team"     class="text-on-surface-variant hover:text-secondary font-medium text-sm transition-colors">Team</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ── HERO ────────────────────────────────────────────────── -->
+<section class="relative h-[600px] flex items-center overflow-hidden" id="home">
+  <div class="absolute inset-0 z-0">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvCpGrF1tBi8T5BuR-V1mDDjBLwTBiJzUdZexPhkSm7hhfEd5FqWq04uv4Y3XNEHsJSiy7omqonpHi5Ejd7V49pshW7jJb8JC7FjiVgypFTGOfWcf4pEHF9DG7pTeRrKHVHpQqXh6_PwibnmhkdDPNr0nrH36hGvI2e-rZQn0gdvaYdDmvnkOirso3-P6-iNyyl4YbhBcpOUZAqsF1XxxUtap4NMEKQYE-oHC0R9VgnU6Mj-hiTTj6mKoLuecF-APbU6jh0n-9WpKU"
+         alt="Marine bivalve background" class="w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/60 to-transparent"></div>
+  </div>
+  <div class="relative z-10 px-6 md:px-12 max-w-4xl">
+    <span class="inline-block px-3 py-1 bg-secondary-container/20 border border-secondary-container/40 text-secondary-container font-mono text-xs font-medium rounded uppercase tracking-wider mb-6">
+      Clinical Grade Protocol
+    </span>
+    <h1 class="text-5xl font-bold text-white leading-tight tracking-tight mb-5">
+      Marine Safety Protocol<br>for Bivalve Consumption
+    </h1>
+    <p class="text-slate-200 text-lg mb-10 max-w-2xl leading-relaxed">
+      Protecting consumers through instant, AI-driven bio-toxin risk assessment and morphological safety classification for global aquaculture.
+    </p>
+    <a href="#classify" class="inline-block px-8 py-4 bg-secondary text-white rounded-lg font-semibold text-base hover:bg-secondary/90 active:scale-95 transition-all shadow-lg">
+      Start Analysis
+    </a>
+  </div>
+</section>
+
+<!-- ── ACCURACY BANNER ──────────────────────────────────────── -->
+<div class="bg-primary-container py-4 border-y border-outline-variant">
+  <div class="max-w-5xl mx-auto px-6 flex items-center justify-center gap-3">
+    <span class="material-symbols-outlined text-secondary-container">verified</span>
+    <p class="text-on-primary-container font-semibold text-base tracking-widest uppercase font-mono">
+      System Accuracy: <span class="text-white">82.5%</span>
+      &nbsp;·&nbsp; Model: MobileNetV2
+      &nbsp;·&nbsp; Classes: Layak / Tidak Layak
+    </p>
+  </div>
+</div>
+
+<!-- ── CLASSIFY SECTION ─────────────────────────────────────── -->
+<section class="py-24 bg-surface scroll-mt-20" id="classify">
+  <div class="max-w-5xl mx-auto px-6">
+
+    <div class="text-center mb-16">
+      <h2 class="text-3xl font-bold text-primary tracking-tight mb-3">Specimen Classification</h2>
+      <p class="text-on-surface-variant max-w-xl mx-auto text-base leading-relaxed">
+        Upload a high-resolution macro photograph. Our neural network analyzes morphological markers to assess safety risks.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+
+      <!-- Upload Zone -->
+      <div id="upload-zone"
+           class="border-2 border-dashed border-outline-variant rounded-xl p-12 bg-white flex flex-col items-center justify-center text-center hover:border-secondary transition-colors cursor-pointer group upload-zone"
+           onclick="document.getElementById('file-input').click()"
+           ondragover="onDragOver(event)"
+           ondragleave="onDragLeave(event)"
+           ondrop="onDrop(event)">
+        <div id="upload-icon-wrap" class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-4 group-hover:bg-secondary-container/30 transition-colors">
+          <span class="material-symbols-outlined text-secondary text-3xl">upload_file</span>
+        </div>
+        <h3 class="text-base font-semibold text-primary mb-2">Drag &amp; drop specimen image</h3>
+        <p class="text-on-surface-variant text-sm mb-6">Supports JPG, PNG (Max 25MB)</p>
+        <button type="button"
+                class="px-6 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary/90 transition-all">
+          Select File
+        </button>
+        <input id="file-input" type="file" accept="image/*" class="hidden" onchange="handleFile(this.files[0])"/>
+
+        <!-- Preview thumbnail -->
+        <div id="preview-wrap" class="hidden mt-6 w-full">
+          <img id="preview-img" src="" alt="preview" class="w-full max-h-40 object-cover rounded-lg border border-outline-variant"/>
+          <p id="preview-name" class="text-xs text-on-surface-variant mt-2 truncate font-mono"></p>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="bg-surface-container-low rounded-xl border border-outline-variant p-8 flex flex-col justify-between min-h-[320px]">
+        <div>
+          <div class="flex justify-between items-center mb-6 pb-4 border-b border-outline-variant">
+            <h3 class="text-base font-bold text-primary">Real-time Analysis</h3>
+            <span id="status-badge" class="px-2 py-1 bg-surface-container text-on-surface-variant text-[10px] font-bold uppercase rounded font-mono tracking-wide">
+              Awaiting Input
+            </span>
+          </div>
+
+          <!-- Empty state -->
+          <div id="result-empty" class="flex flex-col items-center justify-center text-center py-8 opacity-40">
+            <span class="material-symbols-outlined text-5xl mb-4 text-on-surface-variant">biotech</span>
+            <p class="font-medium text-primary text-sm">No specimen detected</p>
+          </div>
+
+          <!-- Loading state -->
+          <div id="result-loading" class="hidden flex flex-col items-center justify-center py-8 gap-4">
+            <div class="spinner"></div>
+            <p class="text-sm text-on-surface-variant font-mono">Analyzing specimen...</p>
+          </div>
+
+          <!-- Result state -->
+          <div id="result-content" class="hidden fade-in">
+            <img id="result-img" src="" alt="specimen" class="w-full max-h-36 object-cover rounded-lg mb-4 border border-outline-variant"/>
+            <div id="result-card" class="rounded-lg p-4 mb-2 flex items-center gap-3">
+              <span id="result-icon" class="text-3xl"></span>
+              <div>
+                <div id="result-label" class="text-lg font-bold"></div>
+                <div id="result-desc" class="text-xs mt-0.5"></div>
+              </div>
+            </div>
+
+            <!-- Confidence bar -->
+            <div class="mt-3">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[10px] uppercase font-bold font-mono text-on-surface-variant tracking-wide">Confidence</span>
+                <span id="conf-pct" class="text-[10px] font-mono font-bold text-on-surface-variant"></span>
+              </div>
+              <div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+                <div id="conf-bar" class="h-full rounded-full conf-bar" style="--target-width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics -->
+        <div class="grid grid-cols-2 gap-4 mt-4">
+          <div class="p-3 bg-white rounded border border-outline-variant">
+            <p class="text-[10px] uppercase font-bold font-mono text-on-surface-variant mb-1 tracking-wide">Risk Level</p>
+            <p id="metric-risk" class="text-base font-bold text-on-surface">--</p>
+          </div>
+          <div class="p-3 bg-white rounded border border-outline-variant">
+            <p class="text-[10px] uppercase font-bold font-mono text-on-surface-variant mb-1 tracking-wide">Confidence</p>
+            <p id="metric-conf" class="text-base font-bold text-on-surface">--</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Analyze Button -->
+    <div class="text-center mt-8">
+      <button id="analyze-btn"
+              onclick="analyze()"
+              class="px-10 py-3 bg-secondary text-white rounded-lg font-semibold text-base hover:bg-secondary/90 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow"
+              disabled>
+        <span class="material-symbols-outlined align-middle mr-1 text-base">search</span>
+        Analyze Specimen
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────────── -->
+<footer class="w-full py-12 px-6 md:px-12 bg-surface-container border-t border-outline-variant">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-10">
+      <div class="flex flex-col items-center md:items-start">
+        <span class="text-2xl font-bold text-primary tracking-tight">BivaScan</span>
+        <p class="text-on-surface-variant font-mono text-xs mt-1 uppercase tracking-widest">Marine Safety Protocol</p>
+      </div>
+      <div class="flex gap-8 flex-wrap justify-center">
+        <a href="#" class="text-on-surface-variant hover:text-primary transition-all text-sm font-medium">Scientific References</a>
+        <a href="#" class="text-on-surface-variant hover:text-primary transition-all text-sm font-medium">Contact Support</a>
+        <a href="#" class="text-on-surface-variant hover:text-primary transition-all text-sm font-medium">Privacy Policy</a>
+        <a href="#" class="text-on-surface-variant hover:text-primary transition-all text-sm font-medium">Methodology</a>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-on-surface-variant font-mono text-xs">© 2025 BivaScan Marine Laboratory. All rights reserved.</p>
+      <div class="flex gap-3">
+      </div>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<script>
+  let selectedFile = null;
+
+  // ── Drag & Drop ──────────────────────────────────────
+  function onDragOver(e) {
+    e.preventDefault();
+    document.getElementById('upload-zone').classList.add('drag-over');
+  }
+  function onDragLeave(e) {
+    document.getElementById('upload-zone').classList.remove('drag-over');
+  }
+  function onDrop(e) {
+    e.preventDefault();
+    document.getElementById('upload-zone').classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) handleFile(file);
+  }
+
+  // ── Handle file selected ─────────────────────────────
+  function handleFile(file) {
+    if (!file) return;
+    selectedFile = file;
+
+    // Show preview
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      document.getElementById('preview-img').src = e.target.result;
+      document.getElementById('preview-name').textContent = file.name;
+      document.getElementById('preview-wrap').classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+
+    // Enable analyze button
+    document.getElementById('analyze-btn').disabled = false;
+
+    // Reset result panel
+    resetResult();
+    document.getElementById('status-badge').textContent = 'Ready';
+    document.getElementById('status-badge').className = 'px-2 py-1 bg-secondary-container/30 text-secondary text-[10px] font-bold uppercase rounded font-mono tracking-wide';
+  }
+
+  // ── Analyze ──────────────────────────────────────────
+  async function analyze() {
+    if (!selectedFile) return;
+
+    // Show loading
+    document.getElementById('result-empty').classList.add('hidden');
+    document.getElementById('result-content').classList.add('hidden');
+    document.getElementById('result-loading').classList.remove('hidden');
+    document.getElementById('status-badge').textContent = 'Analyzing...';
+    document.getElementById('status-badge').className = 'px-2 py-1 bg-secondary-container/40 text-secondary text-[10px] font-bold uppercase rounded font-mono tracking-wide';
+    document.getElementById('analyze-btn').disabled = true;
+    document.getElementById('metric-risk').textContent = '--';
+    document.getElementById('metric-conf').textContent = '--';
+
+    try {
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+
+      const res = await fetch('/predict', { method: 'POST', body: formData });
+      const data = await res.json();
+
+      if (data.error) {
+        showError(data.error);
+        return;
+      }
+
+      showResult(data);
+    } catch (err) {
+      showError('Gagal terhubung ke server: ' + err.message);
+    } finally {
+      document.getElementById('analyze-btn').disabled = false;
+    }
+  }
+
+  // ── Show Result ──────────────────────────────────────
+  function showResult(data) {
+    document.getElementById('result-loading').classList.add('hidden');
+    document.getElementById('result-content').classList.remove('hidden');
+    document.getElementById('result-content').classList.add('fade-in');
+
+    const isSafe = !data.is_unsafe;
+    const card = document.getElementById('result-card');
+    const icon = document.getElementById('result-icon');
+    const label = document.getElementById('result-label');
+    const desc = document.getElementById('result-desc');
+    const badge = document.getElementById('status-badge');
+    const confBar = document.getElementById('conf-bar');
+
+    document.getElementById('result-img').src = data.image;
+
+    if (isSafe) {
+      card.className = 'rounded-lg p-4 mb-2 flex items-center gap-3 bg-emerald-50 result-safe-card';
+      icon.textContent = '✅';
+      label.textContent = 'LAYAK KONSUMSI';
+      label.className = 'text-lg font-bold text-emerald-800';
+      desc.textContent = 'Specimen aman untuk dikonsumsi';
+      desc.className = 'text-xs mt-0.5 text-emerald-600';
+      badge.textContent = 'Safe';
+      badge.className = 'px-2 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase rounded font-mono tracking-wide';
+      document.getElementById('metric-risk').className = 'text-base font-bold text-emerald-600';
+      confBar.className = 'h-full rounded-full conf-bar bg-emerald-500';
+    } else {
+      card.className = 'rounded-lg p-4 mb-2 flex items-center gap-3 bg-red-50 result-unsafe-card';
+      icon.textContent = '⛔';
+      label.textContent = 'TIDAK LAYAK';
+      label.className = 'text-lg font-bold text-red-800';
+      desc.textContent = 'Specimen tidak aman untuk dikonsumsi';
+      desc.className = 'text-xs mt-0.5 text-red-600';
+      badge.textContent = 'Unsafe';
+      badge.className = 'px-2 py-1 bg-red-100 text-red-800 text-[10px] font-bold uppercase rounded font-mono tracking-wide';
+      document.getElementById('metric-risk').className = 'text-base font-bold text-red-600';
+      confBar.className = 'h-full rounded-full conf-bar bg-red-500';
+    }
+
+    document.getElementById('metric-risk').textContent = data.risk;
+    document.getElementById('metric-conf').textContent = data.confidence + '%';
+    document.getElementById('conf-pct').textContent = data.confidence + '%';
+
+    // Animate confidence bar
+    confBar.style.setProperty('--target-width', data.confidence + '%');
+    confBar.style.width = '0';
+    void confBar.offsetWidth; // reflow trigger
+    confBar.style.width = data.confidence + '%';
+  }
+
+  // ── Show Error ───────────────────────────────────────
+  function showError(msg) {
+    document.getElementById('result-loading').classList.add('hidden');
+    document.getElementById('result-empty').classList.remove('hidden');
+    document.getElementById('result-empty').innerHTML = `
+      <span class="material-symbols-outlined text-5xl mb-4 text-error">error</span>
+      <p class="font-medium text-error text-sm">${msg}</p>`;
+    document.getElementById('status-badge').textContent = 'Error';
+    document.getElementById('status-badge').className = 'px-2 py-1 bg-error-container text-on-error-container text-[10px] font-bold uppercase rounded font-mono tracking-wide';
+  }
+
+  // ── Reset ────────────────────────────────────────────
+  function resetResult() {
+    document.getElementById('result-empty').classList.remove('hidden');
+    document.getElementById('result-empty').innerHTML = `
+      <span class="material-symbols-outlined text-5xl mb-4">biotech</span>
+      <p class="font-medium text-primary text-sm">No specimen detected</p>`;
+    document.getElementById('result-loading').classList.add('hidden');
+    document.getElementById('result-content').classList.add('hidden');
+    document.getElementById('metric-risk').textContent = '--';
+    document.getElementById('metric-conf').textContent = '--';
+  }
+
+  // ── Smooth scroll ─────────────────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
